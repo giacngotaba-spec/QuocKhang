@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sửa đồ điện gia dụng Quốc Khang - Buôn Ma Thuột</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#13203A; --muted:#5A6577;
+  --line:#D5DAE3; --blue:#1B4FD8; --blue-ink:#FFFFFF; --yellow:#FFC72C; --yellow-ink:#13203A;
+  --font-head:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --surface:#17223A; --ink:#EEF1F7; --muted:#9AA6BC; --line:#2A3752;
+    --blue:#6C93FF; --blue-ink:#0E1626; --yellow:#FFC72C; --yellow-ink:#13203A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --surface:#17223A; --ink:#EEF1F7; --muted:#9AA6BC; --line:#2A3752;
+  --blue:#6C93FF; --blue-ink:#0E1626; --yellow:#FFC72C; --yellow-ink:#13203A;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.1;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);font-weight:800}
+h2{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;margin-bottom:8px}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.lead{color:var(--muted);max-width:56ch}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-family:var(--font-head);font-weight:800;font-size:1.1rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:22px;background:var(--yellow);clip-path:polygon(60% 0,0 58%,40% 58%,25% 100%,100% 38%,58% 38%);display:inline-block;width:20px;height:24px}
+.brand span{line-height:1.1}.brand small{display:block;font-family:var(--font-body);font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-call{background:var(--yellow);color:var(--yellow-ink)}
+.btn-line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-sm{min-height:42px;padding:0 16px;font-size:.95rem}
+
+/* hero */
+.hero{padding:44px 0 36px}
+.hero p.lead{margin:18px 0 26px;font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hours{margin-top:22px;color:var(--muted);font-size:.95rem}
+
+/* extras */
+body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1px);background-size:22px 22px}
+h2::after{content:"";display:block;width:56px;height:6px;border-radius:3px;background:var(--yellow);margin-top:10px}
+.item{border:2px solid var(--ink)!important;box-shadow:4px 4px 0 var(--yellow)}
+.ticket{box-shadow:6px 6px 0 var(--blue)}
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 30px}
+.trust div{background:var(--yellow);color:var(--yellow-ink);border-radius:14px;padding:12px 14px;font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:10px;line-height:1.3}
+.trust svg{flex:none}
+@media(min-width:760px){.trust{grid-template-columns:repeat(4,1fr)}}
+.feature{background:#101C3F;color:#fff;border-radius:22px;padding:28px 22px;margin:28px 0;display:grid;gap:22px;align-items:center}
+.feature h2{color:#fff}
+.feature p{color:#C9D4F2}
+.feature ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px}
+.feature li{display:flex;gap:10px;align-items:flex-start;color:#fff}
+.feature li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--yellow)}
+.feature svg{width:100%;max-width:340px;height:auto;justify-self:center}
+@media(min-width:760px){.feature{grid-template-columns:.9fr 1.1fr;padding:40px}}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,199,44,.65)}70%,100%{box-shadow:0 0 0 14px rgba(255,199,44,0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+/* banner */
+.banner{background:linear-gradient(135deg,#1B3FA8 0%,#0F2468 100%);color:#fff;border-radius:22px;margin:20px 0 28px;padding:28px 22px 6px;display:grid;gap:6px;overflow:hidden}
+.banner h1{color:#fff;font-size:clamp(2rem,7vw,3.1rem)}
+.banner .lead{color:#D6E0FF;margin:16px 0 22px;font-size:1.05rem}
+.banner .hours{color:#B8C7F5;margin-top:18px}
+.banner .btn-line{border-color:#fff;color:#fff}
+.pill{display:inline-block;background:var(--yellow);color:var(--yellow-ink);font-weight:600;font-size:.9rem;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.scene{width:100%;max-width:420px;height:auto;justify-self:center;display:block}
+@media(min-width:760px){.banner{grid-template-columns:1.1fr .9fr;align-items:center;padding:44px 44px 36px;gap:24px}}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--yellow);color:var(--yellow-ink);display:grid;place-items:center;margin-bottom:12px}
+.ico.b{background:var(--blue);color:var(--blue-ink)}
+/* ticket tool */
+.ticket{background:var(--surface);border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin:8px 0 56px}
+.ticket-head{background:var(--ink);color:var(--bg);padding:14px 20px;font-weight:600}
+.ticket-body{padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.result{border-top:2px dashed var(--line);padding-top:18px}
+.result h3{margin-bottom:10px}
+.result ul{margin:0 0 16px;padding-left:20px}
+.result li{margin-bottom:4px}
+.note{background:color-mix(in srgb,var(--yellow) 22%,transparent);border-left:4px solid var(--yellow);padding:10px 14px;border-radius:6px;font-size:.95rem;margin-bottom:16px}
+.empty{color:var(--muted)}
+
+/* sections */
+section{padding:36px 0}
+.grid{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.item p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding-bottom:22px;position:relative}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--blue-ink);display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:1.1rem;z-index:1}
+.steps li::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-family:var(--font-head);font-size:1.1rem}
+.steps span{color:var(--muted);font-size:.95rem}
+.promise{display:grid;gap:12px;margin-top:20px}
+.promise div{display:flex;gap:12px;align-items:flex-start}
+.promise svg{flex:none;margin-top:3px;color:var(--blue)}
+
+.contact{background:var(--ink);color:var(--bg);border-radius:20px;padding:30px 24px;margin:20px 0 40px}
+.contact h2{color:var(--bg)}
+.contact p{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+.contact .cta{margin-top:20px}
+.contact .btn-line{border-color:var(--bg);color:var(--bg)}
+footer{padding:8px 0 110px;color:var(--muted);font-size:.9rem;text-align:center}
+
+/* sticky call bar on phones */
+.callbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;z-index:20}
+.callbar .btn{flex:1}
+@media(min-width:760px){.callbar{display:none}footer{padding-bottom:30px}.hero{padding:70px 0 50px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 6 90 40v44a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V40z" fill="#1B4FD8"/><path d="M55 24 28 58h18l-5 20 28-36H52z" fill="#FFC72C"/><path d="M72 62s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z" fill="#5DD0FF"/></svg><span>Quốc Khang<small>Sửa đồ điện gia dụng</small></span></a>
+    <a class="btn btn-call btn-sm" href="tel:0905355782">Gọi ngay</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <span class="pill">Buôn Ma Thuột và vùng lân cận</span>
+        <h1>Điện, nước, camera, đồ gia dụng: một cuộc gọi là có thợ tới.</h1>
+        <p class="lead">Sửa đồ điện gia dụng, lắp camera, làm điện nước tận nhà. Xem trước, báo giá rõ ràng rồi mới làm.</p>
+        <div class="cta">
+          <a class="btn btn-call pulse" href="tel:0905355782">Gọi 0905 355 782</a>
+          <a class="btn btn-line" href="https://zalo.me/0905355782">Nhắn Zalo</a>
+        </div>
+        <p class="hours">Nhận cuộc gọi mỗi ngày, 8:00 – 18:00</p>
+      </div>
+      <svg class="scene" viewBox="0 0 360 280" role="img" aria-label="Minh họa tủ lạnh, máy giặt, bếp từ, camera và tia điện">
+        <circle cx="190" cy="135" r="125" fill="#fff" opacity=".08"/>
+        <path d="M208 18 128 142h56l-18 104 96-142h-58z" fill="#FFC72C"/>
+        <rect x="20" y="238" width="320" height="6" rx="3" fill="#fff" opacity=".28"/>
+        <!-- fridge -->
+        <rect x="34" y="84" width="84" height="154" rx="8" fill="#F4F7FF"/>
+        <path d="M34 136h84" stroke="#C5D0F0" stroke-width="3"/>
+        <rect x="102" y="98" width="5" height="26" rx="2.5" fill="#8EA3E0"/>
+        <rect x="102" y="148" width="5" height="40" rx="2.5" fill="#8EA3E0"/>
+        <!-- washer -->
+        <rect x="132" y="126" width="96" height="112" rx="8" fill="#fff"/>
+        <path d="M132 152h96" stroke="#DDE6FA" stroke-width="3"/>
+        <circle cx="148" cy="139" r="4.5" fill="#1B3FA8"/>
+        <rect x="162" y="135" width="46" height="8" rx="4" fill="#B9C8F2"/>
+        <circle cx="180" cy="199" r="30" fill="#1B3FA8" stroke="#9FB2E8" stroke-width="6"/>
+        <circle cx="180" cy="199" r="18" fill="#4F7BEA"/>
+        <path d="M170 199q5-8 10 0t10 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- stove -->
+        <rect x="240" y="208" width="104" height="30" rx="6" fill="#121A33"/>
+        <ellipse cx="270" cy="223" rx="17" ry="6.5" fill="none" stroke="#FFC72C" stroke-width="3"/>
+        <ellipse cx="316" cy="223" rx="17" ry="6.5" fill="none" stroke="#FF8A3D" stroke-width="3"/>
+        <!-- camera -->
+        <rect x="302" y="38" width="8" height="22" rx="3" fill="#fff"/>
+        <rect x="262" y="56" width="62" height="28" rx="9" fill="#fff"/>
+        <circle cx="272" cy="70" r="10" fill="#1B3FA8" stroke="#9FB2E8" stroke-width="3"/>
+        <circle cx="314" cy="65" r="3.2" fill="#FF5A5A"/>
+        <path d="M244 62q-9 8 0 16M236 55q-17 15 0 30" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/>
+        <!-- water drop -->
+        <path d="M250 128s-15 19-15 30a15 15 0 0 0 30 0c0-11-15-30-15-30z" fill="#5DD0FF"/>
+        <path d="M244 160a6 6 0 0 0 5 5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- sparks -->
+        <path d="M110 40l-10-12M132 28l-4-14M92 62l-14-6" stroke="#FFC72C" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="trust">
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10H3z"/></svg>Thợ tới tận nhà</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Báo giá trước khi làm</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg>Bảo hành phần đã làm</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mỗi ngày 8:00 – 18:00</div>
+    </div>
+
+    <div class="ticket" aria-labelledby="t-title">
+      <div class="ticket-head" id="t-title">Đồ nhà bạn đang bị gì?</div>
+      <div class="ticket-body">
+        <div class="chips" id="chips" role="group" aria-label="Chọn thiết bị"></div>
+        <div class="result" id="result" aria-live="polite">
+          <p class="empty">Chọn thiết bị ở trên để xem các lỗi thường gặp và cách xử lý nhanh trước khi gọi thợ.</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="dich-vu">
+      <h2>Dịch vụ nhận làm</h2>
+      <p class="lead">Không thấy việc của bạn ở đây? Cứ gọi hỏi, nhiều việc khác vẫn làm được.</p>
+      <div class="grid">
+        <div class="item"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 5v2M9 13v3"/></svg></div><h3>Tủ lạnh</h3><p>Không lạnh, chạy ồn, đóng tuyết, rò nước.</p></div>
+        <div class="item"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M8 6h.01M12 6h4"/></svg></div><h3>Máy giặt</h3><p>Không vắt, không cấp nước, rung lắc mạnh, báo lỗi.</p></div>
+        <div class="item"><div class="ico b" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 16c0 2-1 3-1 5M12 16v5M18 16c0 2 1 3 1 5"/></svg></div><h3>Điều hòa</h3><p>Không mát, chảy nước, vệ sinh, nạp gas.</p></div>
+        <div class="item"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/></svg></div><h3>Bếp từ, bếp điện</h3><p>Không nóng, báo lỗi, tự tắt, không nhận nồi, hỏng mặt kính.</p></div>
+        <div class="item"><div class="ico b" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.5"/><g><ellipse cx="12" cy="6.5" rx="2.5" ry="4"/><ellipse cx="12" cy="6.5" rx="2.5" ry="4" transform="rotate(120 12 12)"/><ellipse cx="12" cy="6.5" rx="2.5" ry="4" transform="rotate(240 12 12)"/></g></svg></div><h3>Quạt, nồi cơm, ấm siêu tốc</h3><p>Không chạy, chập điện, không nóng.</p></div>
+        <div class="item"><div class="ico b" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="14" height="10" rx="2"/><path d="m16 11 6-3v8l-6-3"/></svg></div><h3>Lắp đặt camera</h3><p>Tư vấn, thi công camera cho nhà, cửa hàng, xưởng. Đi dây gọn, cài xem qua điện thoại.</p></div>
+        <div class="item"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Điện dân dụng</h3><p>Đi dây, sửa ổ cắm, công tắc, chập cháy, thay bóng đèn, lắp tủ điện.</p></div>
+        <div class="item"><div class="ico b" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg></div><h3>Đường nước</h3><p>Sửa ống rò rỉ, lắp vòi, bồn nước, thông tắc, đi ống nước trong nhà.</p></div>
+        <div class="item"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="5"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1"/></svg></div><h3>Máy bơm, máy nước nóng</h3><p>Không lên nước, rò điện, không nóng.</p></div>
+      </div>
+    </section>
+
+    <div class="feature">
+      <svg viewBox="0 0 300 230" role="img" aria-label="Minh họa ngôi nhà có camera và đường nước">
+        <ellipse cx="150" cy="212" rx="130" ry="10" fill="#fff" opacity=".12"/>
+        <path d="M34 98 130 28l96 70z" fill="#FFC72C"/>
+        <rect x="48" y="98" width="164" height="108" fill="#fff"/>
+        <rect x="70" y="128" width="46" height="46" rx="4" fill="#5DD0FF"/>
+        <path d="M93 128v46M70 151h46" stroke="#fff" stroke-width="4"/>
+        <rect x="140" y="140" width="42" height="66" rx="4" fill="#1B4FD8"/>
+        <circle cx="173" cy="174" r="3" fill="#FFC72C"/>
+        <rect x="204" y="78" width="40" height="22" rx="7" fill="#fff"/>
+        <circle cx="212" cy="89" r="7" fill="#1B4FD8" stroke="#9FB2E8" stroke-width="2.5"/>
+        <circle cx="238" cy="84" r="2.6" fill="#FF5A5A"/>
+        <path d="M262 74q8 12 0 24M274 66q14 20 0 40" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M250 206v-36h24v-30" fill="none" stroke="#5DD0FF" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M274 112s-8 10-8 16a8 8 0 0 0 16 0c0-6-8-16-8-16z" fill="#5DD0FF"/>
+        <path d="M22 150l-10 24h12l-5 22 20-28H27l8-18z" fill="#FFC72C"/>
+      </svg>
+      <div>
+        <h2>Lắp camera, làm điện nước trọn gói</h2>
+        <p>Cho nhà ở, cửa hàng, xưởng. Thợ đi khảo sát, báo giá rồi thi công gọn gàng.</p>
+        <ul>
+          <li>Lắp camera, cài xem qua điện thoại</li>
+          <li>Đi dây điện, lắp tủ điện, ổ cắm, đèn</li>
+          <li>Đi ống nước, sửa rò rỉ, lắp vòi, bồn</li>
+        </ul>
+        <a class="btn btn-call" href="tel:0905355782">Gọi tư vấn</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>Cách làm việc</h2>
+      <ol class="steps">
+        <li><div><b>Bạn gọi hoặc nhắn Zalo</b><span>Mô tả máy bị gì, gửi thêm ảnh nếu có.</span></div></li>
+        <li><div><b>Thợ tới tận nhà kiểm tra</b><span>Hẹn giờ trước, tới đúng giờ.</span></div></li>
+        <li><div><b>Báo giá trước khi sửa</b><span>Bạn đồng ý mới làm. Không phát sinh thêm.</span></div></li>
+        <li><div><b>Sửa xong, chạy thử cùng bạn</b><span>Có bảo hành cho phần đã sửa.</span></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Cam kết với khách</h2>
+      <div class="promise">
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Báo giá trước, không tự ý thay thêm linh kiện.</p></div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Linh kiện rõ nguồn gốc, cho bạn xem phần hỏng.</p></div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Bảo hành phần đã sửa. Lỗi lại thì tới sửa lại.</p></div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Không sửa được thì nói thật, không lấy tiền công kiểm tra.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bạn hài lòng với dịch vụ?</h2>
+      <p class="lead">Một đánh giá trên Google giúp tiệm rất nhiều và giúp người khác chọn đúng thợ.</p>
+      <p style="margin-top:16px"><a class="btn btn-call" href="https://g.page/r/CbkvJNy8Y9loEBI/review" target="_blank" rel="noopener">Viết đánh giá trên Google</a></p>
+    </section>
+
+    <div class="contact" id="lien-he">
+      <h2>Liên hệ Quốc Khang</h2>
+      <p>Khu vực nhận việc: Buôn Ma Thuột và các vùng lân cận. Gọi trước để thợ báo giờ tới sớm nhất.</p>
+      <div class="cta">
+        <a class="btn btn-call" href="tel:0905355782">Gọi 0905 355 782</a>
+        <a class="btn btn-line" href="https://zalo.me/0905355782">Nhắn Zalo</a>
+        <a class="btn btn-line" href="https://maps.app.goo.gl/TCf9KNF2QWwLMMiT6?g_st=ic" target="_blank" rel="noopener">Xem đường đi</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">© Sửa đồ điện gia dụng Quốc Khang. Điện gia dụng, camera, điện nước tại Buôn Ma Thuột.</div></footer>
+
+<div class="callbar">
+  <a class="btn btn-call" href="tel:0905355782">Gọi thợ</a>
+  <a class="btn btn-line" href="https://zalo.me/0905355782">Zalo</a>
+</div>
+
+<script>
+const data = {
+  "Tủ lạnh": {
+    faults: ["Không lạnh hoặc lạnh yếu", "Chạy ồn, rung to", "Đóng tuyết dày", "Rò nước dưới đáy tủ"],
+    tip: "Rút điện 5 phút rồi cắm lại, kiểm tra cửa tủ có đóng kín không. Không tự ý đục lớp tuyết bằng vật nhọn."
+  },
+  "Máy giặt": {
+    faults: ["Không vắt, không xả nước", "Không cấp nước", "Rung lắc mạnh khi vắt", "Báo lỗi trên màn hình"],
+    tip: "Kiểm tra vòi nước đã mở chưa và quần áo có bị dồn lệch một bên không. Ghi lại mã lỗi để gửi cho thợ."
+  },
+  "Điều hòa": {
+    faults: ["Chạy nhưng không mát", "Chảy nước ra trong nhà", "Có mùi hôi", "Dàn nóng ngoài trời không chạy"],
+    tip: "Vệ sinh lưới lọc bụi và kiểm tra remote còn pin. Nếu chảy nước, tắt máy rồi gọi thợ."
+  },
+  "Bếp từ / Bếp điện": {
+    faults: ["Không lên nguồn, không nóng", "Báo lỗi trên màn hình", "Tự tắt giữa chừng", "Không nhận nồi, quạt gió kêu to"],
+    tip: "Kiểm tra nồi có đúng loại dùng cho bếp từ không, lau sạch mặt bếp và khe thông gió. Ghi lại mã lỗi để gửi cho thợ. Mặt kính nứt thì ngừng dùng ngay."
+  },
+  "Quạt": {
+    faults: ["Bật không quay", "Quay chậm, kêu to", "Có mùi khét", "Không đổi được tốc độ"],
+    tip: "Có mùi khét thì rút điện ngay, không bật lại. Quạt quay chậm thường do bụi hoặc tụ điện yếu."
+  },
+  "Nồi cơm / Ấm": {
+    faults: ["Không nóng, không nấu", "Cơm sống hoặc nhão", "Nhảy cầu dao khi cắm", "Dây điện nóng, cháy"],
+    tip: "Lau sạch đáy nồi và mâm nhiệt. Nếu nhảy cầu dao hoặc dây nóng, ngừng dùng và gọi thợ."
+  },
+  "Camera": {
+    faults: ["Mất hình, màn hình đen", "Không xem được trên điện thoại", "Hình mờ, nhiễu", "Muốn lắp mới hoặc thêm mắt"],
+    tip: "Kiểm tra nguồn điện và dây mạng của camera, khởi động lại đầu ghi. Nếu muốn lắp mới, cho thợ biết số mắt và vị trí cần xem để báo giá."
+  },
+  "Điện nước": {
+    faults: ["Ống nước rò rỉ, thấm tường", "Vòi, bồn cầu hỏng", "Máy bơm không lên nước", "Muốn đi lại dây điện, ống nước"],
+    tip: "Rò nước thì khóa van tổng trước. Máy bơm không lên nước thì ngắt điện, không để chạy khô."
+  },
+  "Ổ cắm / Điện nhà": {
+    faults: ["Ổ cắm nóng, cháy đen", "Hay nhảy aptomat", "Đèn chớp tắt", "Mất điện một phòng"],
+    tip: "Ổ cắm nóng hoặc cháy đen: ngắt cầu dao tổng của phòng đó, không cắm thêm thiết bị. Gọi thợ càng sớm càng tốt."
+  }
+};
+
+const chips = document.getElementById('chips');
+const result = document.getElementById('result');
+
+Object.keys(data).forEach(name => {
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.type = 'button';
+  b.textContent = name;
+  b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => select(name, b));
+  chips.appendChild(b);
+});
+
+function select(name, btn){
+  chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  btn.setAttribute('aria-pressed', 'true');
+  const d = data[name];
+  result.innerHTML =
+    '<h3>' + name + ': lỗi hay gặp</h3>' +
+    '<ul>' + d.faults.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
+    '<div class="note"><b>Thử trước:</b> ' + d.tip + '</div>' +
+    '<a class="btn btn-call" href="tel:0905355782">Gọi thợ sửa ' + name.toLowerCase() + '</a>';
+}
+</script>
+</body>
+</html>
